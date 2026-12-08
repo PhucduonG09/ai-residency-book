@@ -1,0 +1,67 @@
+/* Giao diện "khoa học tối giản": nền lưới mờ, nhãn chữ đơn cách, một màu nhấn cyan. */
+:root { --rb-accent: #38bdf8; --rb-dim: #7b8aa5; --rb-line: #1f2b45; --rb-mono: 'JetBrains Mono','Cascadia Code',Consolas,monospace; }
+
+[data-testid="stAppViewContainer"] > .main, [data-testid="stMain"] {
+  background-image:
+    linear-gradient(rgba(56,189,248,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+[data-testid="stMainBlockContainer"] { max-width: 1100px; padding-top: 2.5rem; }
+
+h1 { font-weight: 600 !important; letter-spacing: -.02em; font-size: 2.1rem !important; }
+h2, h3 { font-weight: 600 !important; letter-spacing: -.01em; }
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { line-height: 1.7; }
+
+/* nhãn widget, caption: chữ đơn cách, in hoa nhỏ */
+[data-testid="stWidgetLabel"] p, [data-testid="stMetricLabel"] p {
+  font-family: var(--rb-mono) !important; font-size: .7rem !important; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--rb-dim) !important;
+}
+[data-testid="stMetricValue"] { font-family: var(--rb-mono); font-weight: 500; color: #f1f5f9; }
+[data-testid="stMetric"] { border: 1px solid var(--rb-line); border-left: 2px solid var(--rb-accent); padding: .8rem 1rem; border-radius: 4px; background: rgba(17,26,46,.6); }
+
+/* thanh tiến độ mảnh, phát sáng nhẹ */
+[data-testid="stProgress"] > div > div { height: 4px !important; }
+[data-testid="stProgress"] [role="progressbar"] > div > div > div { box-shadow: 0 0 10px var(--rb-accent); }
+
+/* sidebar: điều hướng thành danh sách, bỏ chấm tròn */
+[data-testid="stSidebar"] { border-right: 1px solid var(--rb-line); }
+[data-testid="stSidebar"] .st-key-nav [role="radiogroup"] { gap: 2px; }
+[data-testid="stSidebar"] .st-key-nav label { padding: .45rem .7rem; border-radius: 4px; border-left: 2px solid transparent; width: 100%; }
+[data-testid="stSidebar"] .st-key-nav label > div:first-child { display: none; }
+[data-testid="stSidebar"] .st-key-nav label:hover { background: #0e1526; }
+[data-testid="stSidebar"] .st-key-nav label:has(input:checked) { background: #0e1a30; border-left-color: var(--rb-accent); }
+[data-testid="stSidebar"] .st-key-nav label:has(input:checked) p { color: var(--rb-accent); }
+
+/* khối có viền, expander */
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] details { background: rgba(14,21,38,.7); }
+[data-testid="stExpander"] summary p { font-family: var(--rb-mono); font-size: .82rem; }
+
+/* thanh trạng thái tự vẽ */
+.rb-brand { font-family: var(--rb-mono); font-size: .68rem; letter-spacing: .18em; color: var(--rb-accent); text-transform: uppercase; margin-bottom: .1rem; }
+.rb-title { font-size: 1.15rem; font-weight: 600; color: #f1f5f9; margin: 0 0 1rem; }
+.rb-status { font-family: var(--rb-mono); font-size: .72rem; color: var(--rb-dim); border: 1px solid var(--rb-line); border-radius: 4px; padding: .7rem .8rem; line-height: 1.9; }
+.rb-status b { color: #e2e8f0; font-weight: 500; float: right; }
+.rb-status .rb-bar { height: 3px; background: var(--rb-line); margin-top: .5rem; }
+.rb-status .rb-bar i { display: block; height: 100%; background: var(--rb-accent); box-shadow: 0 0 8px var(--rb-accent); }
+.rb-kicker { font-family: var(--rb-mono); font-size: .7rem; letter-spacing: .14em; color: var(--rb-accent); text-transform: uppercase; margin-bottom: -.6rem; }
+.rb-chip { display: inline-block; font-family: var(--rb-mono); font-size: .68rem; color: var(--rb-dim); border: 1px solid var(--rb-line); border-radius: 3px; padding: .1rem .5rem; margin-right: .35rem; }
+
+/* chỉnh thêm */
+h2 { font-size: 1.45rem !important; }
+h3 { font-size: 1.15rem !important; }
+[data-testid="stCheckbox"] [data-testid="stWidgetLabel"] p, [data-testid="stCheckbox"] label p {
+  font-family: inherit !important; font-size: .9rem !important; text-transform: none !important; letter-spacing: 0 !important; color: inherit !important;
+}
+[data-testid="stMetricValue"] { font-size: 1.55rem !important; }
+.st-key-nav [role="radiogroup"] { display: flex; flex-direction: column; align-items: stretch; }
+.st-key-nav label { width: 100% !important; margin: 0 !important; }
+.st-key-nav label > div:first-child, .st-key-nav [data-baseweb="radio"] > div:first-child { display: none !important; }
+.st-key-nav input + div, .st-key-nav label input { display: none !important; }
+.st-key-nav [data-testid="stRadioOption"] > div > div:not([data-testid]) { display: none !important; }
+.st-key-nav [data-testid="stRadioOption"][data-selected="true"] { background: #0e1a30; border-left-color: var(--rb-accent); }
+.st-key-nav [data-testid="stRadioOption"][data-selected="true"] p { color: var(--rb-accent); }
+/* mục Quá hạn: một màu cảnh báo hổ phách, vẫn tối giản */
+.rb-warn, .rb-warn b { color: #fbbf24 !important; }
+.st-key-overdue { border-left: 2px solid #fbbf24 !important; }

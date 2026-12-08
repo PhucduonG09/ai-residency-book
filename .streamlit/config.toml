@@ -15,3 +15,20 @@ showErrorDetails = "none"
 [runner]
 fastReruns = true
 magicEnabled = false
+
+# Giao diện tối giản, tông xanh đêm + cyan (font hệ thống, không cần mạng)
+[theme]
+base = "dark"
+primaryColor = "#38bdf8"
+backgroundColor = "#0a0f1c"
+secondaryBackgroundColor = "#111a2e"
+textColor = "#dbe4f0"
+font = "'Inter', 'Segoe UI', system-ui, sans-serif"
+codeFont = "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
+baseRadius = "6px"
+borderColor = "#1f2b45"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#070b15"
+secondaryBackgroundColor = "#0e1526"
