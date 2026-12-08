@@ -33,7 +33,13 @@ STREAMS = {
 }
 LEITNER_DAYS = {1: 0, 2: 1, 3: 3, 4: 7, 5: 14}   # hộp → số ngày tới lần ôn sau
 
-st.set_page_config(page_title="Sổ tay Residency", page_icon="📘", layout="wide")
+st.set_page_config(page_title="Sổ tay Residency", page_icon=":material/hub:", layout="wide")
+st.markdown(f"<style>{(ROOT / 'app' / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+
+
+def kicker(text: str) -> None:
+    """Nhãn nhỏ chữ đơn cách phía trên tiêu đề trang."""
+    st.markdown(f'<div class="rb-kicker">{text}</div>', unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------- dữ liệu
@@ -111,6 +117,22 @@ def done_hours(t: dict, progress: dict) -> float:
 
 def is_done(t: dict, progress: dict) -> bool:
     return t["id"] in progress["done"] or all(part_key(t, d) in progress["done"] for d in task_days(t))
+
+
+def overdue_parts(progress: dict) -> list[tuple[dict, dict, int, dt.date, float]]:
+    """Các buổi đã qua ngày (trước hôm nay) mà chưa tích: (tuần, việc, thứ, ngày, giờ)."""
+    out = []
+    for w in weeks():
+        if w["start"] >= today():
+            break
+        for t in w["tasks"]:
+            if t["id"] in progress["done"]:
+                continue
+            for d, h in sorted(task_days(t).items()):
+                date = w["start"] + dt.timedelta(days=d - 1)
+                if date < today() and part_key(t, d) not in progress["done"]:
+                    out.append((w, t, d, date, h))
+    return out
 
 
 def current_week_index(ws: list[dict]) -> int:
@@ -198,7 +220,8 @@ def page_week(progress: dict) -> None:
     labels = [f"{w['title']}  ({w['start']:%d/%m} – {w['end']:%d/%m})" for w in ws]
     pick = st.selectbox("Tuần", range(len(ws)), index=idx, format_func=lambda i: labels[i])
     w = ws[pick]
-    st.title(w["title"])
+    kicker(f"Tuần {pick:02d} / {len(ws) - 1:02d} · {w['start']:%d.%m} → {w['end']:%d.%m.%Y}")
+    st.title(w["title"].split(" — ", 1)[-1])
     if pick == idx and ws[idx]["start"] <= today() <= ws[idx]["end"]:
         st.caption(f"Tuần hiện tại · hôm nay {today():%d/%m/%Y}")
 
@@ -238,6 +261,18 @@ def page_week(progress: dict) -> None:
             if all(p in progress["done"] for p in parts):
                 progress["done"][t["id"]] = today().isoformat()
         save_progress(progress)
+
+    late = overdue_parts(progress)
+    if late:
+        with st.container(border=True, key="overdue"):
+            st.markdown(f'<div class="rb-kicker rb-warn">Quá hạn · {len(late)} buổi · '
+                        f'{sum(x[4] for x in late):g} giờ</div>', unsafe_allow_html=True)
+            st.caption("Các buổi đã qua mà chưa tích, kể cả của tuần trước. Làm bù rồi tích ở đây; "
+                       "buổi nào bỏ hẳn thì cũng tích để dọn danh sách.")
+            for lw, t, d, date, h in late:
+                key = f"od_{t['id']}_d{d}"
+                st.checkbox(f"{WEEKDAYS[d]} {date:%d/%m} · {STREAMS[t['stream']]} · {t['text']} · {h:g} giờ",
+                            value=False, key=key, on_change=toggle, args=(t, d, key))
 
     is_now = w["start"] <= today() <= w["end"]
     view = st.radio("Xem theo", ["Ngày", "Luồng"], horizontal=True, key="week_view")
@@ -292,7 +327,9 @@ def page_book() -> None:
         return
     md = read_text(BOOK / ch["file"])
     title, sections = split_sections(md)
-    st.title(title or ch["title"])
+    head = title or ch["title"]
+    kicker(head.split(" — ")[0] if " — " in head else "Sách")
+    st.title(head.split(" — ", 1)[-1])
     if not sections:
         render_markdown(md, ch.get("manim"))
         return
@@ -302,11 +339,18 @@ def page_book() -> None:
     chosen = sections if s.startswith("Cả chương") else [x for x in sections if x[0] == s]
     if len(chosen) == 1 and len(sections) > 1:
         idx = [x[0] for x in sections].index(chosen[0][0])
+        sec_key = f"sec_{ch['id']}"
+
+        def go(name: str):
+            st.session_state[sec_key] = name
+
         nav_prev, nav_next = st.columns(2)
         if idx > 0:
-            nav_prev.caption(f"← Mục trước: {sections[idx - 1][0]}")
+            nav_prev.button(f"← {sections[idx - 1][0]}", on_click=go, args=(sections[idx - 1][0],),
+                            key="prev_top", type="tertiary")
         if idx < len(sections) - 1:
-            nav_next.caption(f"Mục sau: {sections[idx + 1][0]} →")
+            nav_next.button(f"{sections[idx + 1][0]} →", on_click=go, args=(sections[idx + 1][0],),
+                            key="next_top", type="tertiary")
     for name, body in chosen:
         st.header(name)
         if name.startswith("Lời giải"):
@@ -385,10 +429,16 @@ def notebook_cells(nb: Path) -> list[dict]:
 
 def page_lab() -> None:
     import streamlit.components.v1 as components
+    kicker("Thực hành")
     st.title("Lab code")
     st.write("Mỗi chương có hai notebook: **lab.ipynb** có chỗ `# TODO` để bạn tự viết, kèm ô kiểm tra tự động; "
              "**loigiai.ipynb** là bản đã chạy kiểm. Nút **Mở và sửa code ngay trong app** nhúng JupyterLab vào trang này: "
              "bạn sửa, chạy ô code và lưu thẳng vào file trong thư mục `labs/`.")
+    kind = st.segmented_control("Loại", ["Lab theo chương", "Đề thi thử"], default="Lab theo chương",
+                                label_visibility="collapsed")
+    if kind == "Đề thi thử":
+        page_mock_files(components)
+        return
     chs = [c for c in chapters() if c.get("lab")]
     if not chs:
         st.info("Chưa có lab nào.")
@@ -426,6 +476,38 @@ def page_lab() -> None:
                         st.markdown(src)
                     else:
                         st.code(src, language="python")
+
+
+MOCK_HELP = {
+    "bai_lam_mau.py": "File khung để bạn viết bài phần lập trình.",
+    "cham_phan_c.py": "Bộ chấm phần C. Chạy: python labs/{d}/cham_phan_c.py",
+    "cham_coding.py": "Bộ chấm phần coding. Chạy: python labs/{d}/cham_coding.py",
+}
+
+
+def page_mock_files(components) -> None:
+    """File code của ba đề thi thử (khung bài làm, bộ chấm)."""
+    st.write("Mỗi đề có file khung `bai_lam_mau.py` và bộ chấm tự động. Mở file trong app để làm bài, "
+             "rồi chạy bộ chấm trong Anaconda Prompt.")
+    dirs = sorted(LABS.glob("thi-thu-*"))
+    d = st.selectbox("Đề", dirs, format_func=lambda p: p.name.replace("thi-thu-", "Đề thi thử "))
+    for f in sorted(d.glob("*.py")):
+        with st.container(border=True):
+            st.subheader(f.name)
+            st.caption(MOCK_HELP.get(f.name, "").format(d=d.name))
+            if st.button("Mở và sửa trong app", key=f"open_{f}", type="primary"):
+                st.session_state["lab_open"] = str(f)
+            if st.session_state.get("lab_open") == str(f):
+                info = jupyter_ready()
+                if info["ok"]:
+                    components.iframe(jupyter_url(f, info["token"]), height=720)
+                else:
+                    st.error(info["error"])
+            if st.toggle("Xem code (chỉ đọc)", key=f"view_{f}"):
+                st.code(read_text(f), language="python")
+    if (d / "nguoi-phong-van.md").exists():
+        st.info("Đề này có `nguoi-phong-van.md` dành cho người phỏng vấn. App không hiện file đó: "
+                "bạn chỉ mở sau buổi 2.")
 
 
 # ----------------------------------------------------------------- trang: Manim
@@ -477,9 +559,25 @@ class PowerIteration(Scene):
 
 
 def page_manim() -> None:
+    kicker("Trực quan hóa")
     st.title("Minh họa Manim")
     cat = load_yaml(MANIM / "catalog.yaml") or {}
-    tab_view, tab_mine = st.tabs(["Cảnh minh họa của sách", "Cảnh của tôi"])
+    tab_view, tab_sol, tab_mine = st.tabs(["Cảnh minh họa của sách", "Lời giải bài dựng cảnh", "Cảnh của tôi"])
+    with tab_sol:
+        sols = sorted((MANIM / "loigiai").glob("chuong*.py"))
+        st.write("Lời giải mẫu cho bài dựng cảnh cuối mỗi chương. Chỉ mở sau khi đã tự làm xong cảnh của bạn.")
+        if sols:
+            f = st.selectbox("Chương", sols, format_func=lambda p: p.stem.replace("chuong", "Chương ", 1).replace("_", " · ", 1).replace("_", " "))
+            classes = scene_classes(f)
+            st.code(read_text(f), language="python")
+            out = MANIM / "cua-toi" / "videos" / f"loigiai_{f.stem}.mp4"
+            if classes and st.button("Render lời giải (480p)", key=f"rsol_{f.stem}"):
+                with st.spinner("Đang render…"):
+                    ok, err = render_scene(f, next(iter(classes)), out, "-ql")
+                if not ok:
+                    st.error(err)
+            if out.exists():
+                st.video(str(out))
     with tab_view:
         if not cat:
             st.info("Chưa có cảnh nào.")
@@ -556,6 +654,7 @@ def _cards_cached(files: tuple) -> list[dict]:
 
 @st.fragment
 def page_review(progress: dict) -> None:
+    kicker("Lặp lại ngắt quãng · Leitner")
     st.title("Ôn tập flashcard")
     cards = load_cards()
     decks = sorted({c["deck"] for c in cards})
@@ -605,7 +704,12 @@ def page_review(progress: dict) -> None:
 # ----------------------------------------------------------------- trang: Tiến độ
 @st.fragment
 def page_progress(progress: dict) -> None:
+    kicker("Thống kê")
     st.title("Tiến độ")
+    roadmap = PLAN / "lo-trinh.png"
+    if roadmap.exists():
+        with st.expander("Lộ trình 49 tuần", expanded=True):
+            st.image(str(roadmap))
     ws = weeks()
     rows = []
     for w in ws:
@@ -617,13 +721,14 @@ def page_progress(progress: dict) -> None:
     st.subheader("Giờ học theo tuần")
     st.bar_chart(df, stack=False)
 
-    st.subheader("Việc còn tồn của các tuần đã qua")
-    late = [(w, t) for w in ws if w["end"] < today() for t in w["tasks"] if not is_done(t, progress)]
+    st.subheader("Buổi quá hạn")
+    late = overdue_parts(progress)
     if late:
-        for w, t in late:
-            st.write(f"- {w['start']:%d/%m} · {STREAMS[t['stream']]} · {t['text']}")
+        st.caption(f"{len(late)} buổi, {sum(x[4] for x in late):g} giờ. Tích ở trang Tuần này.")
+        for w, t, d, date, h in late:
+            st.write(f"- {WEEKDAYS[d]} {date:%d/%m} · {STREAMS[t['stream']]} · {t['text']} · {h:g} giờ")
     else:
-        st.write("Không có việc nào tồn.")
+        st.write("Không có buổi nào quá hạn.")
 
     st.subheader("Điểm mini-test (thang 30)")
     st.caption("Từ 24: sang chương sau · 18 đến dưới 24: ôn lại mục sai rồi làm lại sau 3 ngày · dưới 18: học lại chương.")
@@ -649,12 +754,34 @@ PAGES = {
 }
 
 
+def sidebar_status(progress: dict) -> None:
+    """Khối trạng thái nhỏ: tuần hiện tại, đề thi kế tiếp, phần trăm giờ đã học của cả lộ trình."""
+    ws = weeks()
+    i = current_week_index(ws)
+    total = sum(t["hours"] for w in ws for t in w["tasks"])
+    done = sum(done_hours(t, progress) for w in ws for t in w["tasks"])
+    pct = done / total if total else 0
+    nxt = next((m for m in mock_tests() if as_date(m["date"]) >= today()), None)
+    rows = [f"Hôm nay <b>{today():%d.%m.%Y}</b>", f"Tuần <b>{i:02d} / {len(ws) - 1:02d}</b>"]
+    if nxt:
+        rows.append(f"{nxt['name']} <b>T−{(as_date(nxt['date']) - today()).days}</b>")
+    rows.append(f"Lộ trình <b>{pct:.1%}</b>")
+    n_late = len(overdue_parts(progress))
+    if n_late:
+        rows.append(f'<span class="rb-warn">Quá hạn <b>{n_late} buổi</b></span>')
+    st.markdown('<div class="rb-status">' + "<br>".join(rows) +
+                f'<div class="rb-bar"><i style="width:{max(pct, .01):.1%}"></i></div></div>', unsafe_allow_html=True)
+
+
 def main() -> None:
     progress = load_progress()
-    st.sidebar.title("Sổ tay Residency")
-    st.sidebar.caption("Track Research · NLP")
-    page = st.sidebar.radio("Trang", list(PAGES), label_visibility="collapsed")
-    st.sidebar.divider()
+    with st.sidebar:
+        st.markdown('<div class="rb-brand">AI Residency · NLP</div><div class="rb-title">Sổ tay luyện thi</div>',
+                    unsafe_allow_html=True)
+        with st.container(key="nav"):
+            page = st.radio("Trang", list(PAGES), label_visibility="collapsed")
+        sidebar_status(progress)
+        st.divider()
     fn = PAGES[page]
     if page in ("Tuần này", "Ôn tập", "Tiến độ"):
         fn(progress)
