@@ -1,5 +1,6 @@
 ﻿# Mo app Residency Book nhu mot ung dung rieng (cua so khong thanh dia chi).
-# Khoi dong Streamlit an, doi san sang, mo cua so app; dong cua so thi tat server.
+# Khoi dong Streamlit an (neu chua chay), doi san sang, mo cua so app.
+# Dong cua so thi server VAN CHAY NGAM, nen lan mo sau gan nhu tuc thi. Tat han: nhap dup tat_app.bat.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -86,7 +87,4 @@ Start-Sleep -Seconds 2
 # Dong het cua so con lai dung profile nay (Edge/Chrome co the tach tien trinh)
 Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='chrome.exe'" |
   Where-Object { $_.CommandLine -like '*ResidencyBookApp*' } | ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force } catch {} }
-if ($server) {
-  # Tat ca cay tien trinh (Streamlit, JupyterLab, kernel) bang taskkill /T
-  & taskkill.exe /PID $server.Id /T /F | Out-Null
-}
+# Server Streamlit duoc giu lai de lan mo sau khong phai khoi dong lai.
