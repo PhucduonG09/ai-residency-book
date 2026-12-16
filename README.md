@@ -63,11 +63,15 @@ Nếu `setup.bat` báo không tìm thấy conda: mở **Anaconda Prompt**, `cd` 
 
 ## Mở app
 
-**Cách thường dùng (một cú nhấp).** Làm một lần: nhấp đúp `tao_shortcut.bat`. Biểu tượng **Residency Book** xuất hiện trên Desktop; từ đó chỉ cần nhấp đúp biểu tượng này. App mở trong cửa sổ riêng (không thanh địa chỉ, không tab), không hiện cửa sổ dòng lệnh, và đóng cửa sổ là server tự tắt.
+**Cách thường dùng (một cú nhấp).** Làm một lần: nhấp đúp `tao_shortcut.bat`. Biểu tượng **Residency Book** xuất hiện trên Desktop; từ đó chỉ cần nhấp đúp biểu tượng này. App mở trong cửa sổ riêng (không thanh địa chỉ, không tab) và không hiện cửa sổ dòng lệnh. `tao_shortcut.bat` cũng thêm app vào thư mục Startup, nên app **tự mở mỗi khi bạn đăng nhập Windows**.
+
+**App chạy ngầm.** Đóng cửa sổ app thì server vẫn chạy ngầm (khoảng 150–250 MB RAM, gần như không tốn CPU), nên lần mở sau gần như tức thì. Muốn tắt hẳn thì nhấp đúp `tat_app.bat`. Muốn bỏ tự mở khi đăng nhập: nhấn Win+R, gõ `shell:startup`, xóa lối tắt **Residency Book** trong thư mục vừa mở.
 
 - Cần Microsoft Edge hoặc Google Chrome (Windows có sẵn Edge). Nếu không có, app mở bằng trình duyệt mặc định và server vẫn chạy nền: khi đó dùng `run_app.bat`.
 - App dùng cổng cố định 8765.
 - Muốn ghim lên thanh tác vụ hoặc menu Start: chuột phải biểu tượng trên Desktop → Pin to taskbar / Pin to Start.
+
+**Khi app mở chậm.** Lần khởi động đầu tiên sau khi bật máy thường lâu nhất (giờ app tự làm việc này lúc bạn đăng nhập), vì Python phải đọc thư viện từ ổ đĩa và Windows Defender quét từng file. Trong lúc chờ, cửa sổ nhỏ "Đang mở..." hiện giữa màn hình. Muốn nhanh hơn rõ rệt, bạn có thể thêm thư mục môi trường conda (ví dụ `C:\Users\<tên>\anaconda3\envs\residency-book`) vào danh sách loại trừ của Defender: Windows Security → Virus & threat protection → Manage settings → Exclusions. Chỉ làm vậy nếu bạn chấp nhận Defender không quét thư mục đó. Video trong trang Sách chỉ tải khi bạn bấm "▶ Xem video", nên mục có nhiều video vẫn mở nhanh.
 
 **Cách dự phòng.** Nhấp đúp `run_app.bat`, rồi tự mở trình duyệt tới `http://localhost:8501` (app chạy ở chế độ không tự mở trình duyệt). Cửa sổ dòng lệnh hiện thông báo lỗi nếu có. Dùng cách này khi app không khởi động được.
 
@@ -79,7 +83,7 @@ Nếu `setup.bat` báo không tìm thấy conda: mở **Anaconda Prompt**, `cd` 
 
 ## Cập nhật từ GitHub
 
-Nếu thư mục này là bản clone của repo, chạy `git pull` để lấy bản mới. Tiến độ của bạn nằm trong `progress/`, thư mục này không được đưa lên git, nên cập nhật không xóa tiến độ.
+Nếu thư mục này là bản clone của repo, chạy `git pull` để lấy bản mới, rồi nhấp đúp `tat_app.bat` và mở lại app: server đang chạy ngầm vẫn giữ code cũ cho tới khi được khởi động lại. Tiến độ của bạn nằm trong `progress/`, thư mục này không được đưa lên git, nên cập nhật không xóa tiến độ.
 
 ## Cấu trúc thư mục
 
@@ -94,6 +98,7 @@ Nếu thư mục này là bản clone của repo, chạy `git pull` để lấy 
 | `plan/ve_lo_trinh.py` | Vẽ lại `plan/lo-trinh.png` từ lịch hiện tại |
 | `plan/chia_ngay.py` | Chia việc mỗi tuần ra từng ngày (trường `days`) và sinh `plan/lich-theo-ngay.md` |
 | `web/`, `mkdocs.yml` | Dựng bản web của sách (MkDocs Material, KaTeX để sẵn trong `web/extra/katex/`) |
+| `mo_app.ps1`, `tao_shortcut.bat`, `tat_app.bat` | Mở app trong cửa sổ riêng; tạo biểu tượng Desktop và lối tắt tự mở khi đăng nhập; tắt hẳn server chạy ngầm |
 | `flashcards/` | Thẻ ôn tập dạng CSV cho chương 1–14 (nhập được vào Anki) |
 | `progress/progress.json` | Tiến độ của bạn: việc đã xong, lịch ôn thẻ, điểm mini-test (app tự tạo, không đưa lên git) |
 
