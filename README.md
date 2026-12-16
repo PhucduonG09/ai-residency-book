@@ -69,6 +69,8 @@ Nếu `setup.bat` báo không tìm thấy conda: mở **Anaconda Prompt**, `cd` 
 - App dùng cổng cố định 8765.
 - Muốn ghim lên thanh tác vụ hoặc menu Start: chuột phải biểu tượng trên Desktop → Pin to taskbar / Pin to Start.
 
+**Khi app mở chậm.** Lần mở đầu tiên sau khi bật máy thường lâu nhất, vì Python phải đọc thư viện từ ổ đĩa và Windows Defender quét từng file. Trong lúc chờ, cửa sổ nhỏ "Đang mở..." hiện giữa màn hình. Muốn nhanh hơn rõ rệt, bạn có thể thêm thư mục môi trường conda (ví dụ `C:\Users\<tên>\anaconda3\envs\residency-book`) vào danh sách loại trừ của Defender: Windows Security → Virus & threat protection → Manage settings → Exclusions. Chỉ làm vậy nếu bạn chấp nhận Defender không quét thư mục đó. Video trong trang Sách chỉ tải khi bạn bấm "▶ Xem video", nên mục có nhiều video vẫn mở nhanh.
+
 **Cách dự phòng.** Nhấp đúp `run_app.bat`, rồi tự mở trình duyệt tới `http://localhost:8501` (app chạy ở chế độ không tự mở trình duyệt). Cửa sổ dòng lệnh hiện thông báo lỗi nếu có. Dùng cách này khi app không khởi động được.
 
 **Buổi quá hạn.** Buổi nào đã qua ngày mà chưa tích sẽ hiện trong khung "Quá hạn" màu hổ phách ở đầu trang **Tuần này**, kể cả buổi của các tuần trước. Làm bù xong thì tích ngay ở đó. Khối trạng thái dưới menu cũng ghi số buổi quá hạn, và trang **Tiến độ** liệt kê đủ danh sách.

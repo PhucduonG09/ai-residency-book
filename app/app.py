@@ -155,6 +155,35 @@ def mock_tests() -> list[dict]:
 IMG_RE = re.compile(r"^!\[(?P<alt>.*)\]\((?P<src>[^)]+)\)\s*$")
 
 
+@st.cache_resource(show_spinner=False, max_entries=24)
+def _video_bytes(path: str, mtime: float) -> bytes:
+    """Đọc video một lần rồi giữ trong RAM (tối đa 24 video, khoảng 40 MB)."""
+    return Path(path).read_bytes()
+
+
+def video(path: Path, **kw) -> None:
+    st.video(_video_bytes(str(path), path.stat().st_mtime), format="video/mp4", **kw)
+
+
+def scene_title(chapter_manim: str | None, cls: str) -> str:
+    cat = load_yaml(MANIM / "catalog.yaml") or {}
+    for sc in cat.get(chapter_manim or "", {}).get("scenes", []):
+        if sc["cls"] == cls:
+            return sc["title"]
+    return cls
+
+
+def lazy_video(path: Path, title: str, key: str) -> None:
+    """Video trong sách: chỉ tải khi bấm, để mở một mục có nhiều video vẫn nhanh."""
+    k = f"vid_{key}"
+    with st.container(border=True):
+        st.caption(f"Minh họa Manim · {title}")
+        if st.session_state.get(k):
+            video(path, autoplay=True)
+        else:
+            st.button("▶ Xem video", key=f"btn_{k}", on_click=st.session_state.__setitem__, args=(k, True))
+
+
 def render_markdown(text: str, chapter_manim: str | None) -> None:
     """Hiện markdown; dòng '% manim: Cảnh' thành video, dòng ảnh ![..](..) thành st.image."""
     buf: list[str] = []
@@ -171,11 +200,9 @@ def render_markdown(text: str, chapter_manim: str | None) -> None:
         if not in_code and line.startswith("% manim:"):
             flush()
             scene = line.split(":", 1)[1].strip()
-            video = MANIM / "videos" / (chapter_manim or "") / f"{scene}.mp4"
-            if video.exists():
-                with st.container(border=True):
-                    st.caption(f"Minh họa Manim — {scene}")
-                    st.video(str(video))
+            video_path = MANIM / "videos" / (chapter_manim or "") / f"{scene}.mp4"
+            if video_path.exists():
+                lazy_video(video_path, scene_title(chapter_manim, scene), f"{chapter_manim}_{scene}")
             else:
                 st.info(f"Chưa có video cho cảnh {scene}. Render ở trang Manim.")
             continue
@@ -577,7 +604,7 @@ def page_manim() -> None:
                 if not ok:
                     st.error(err)
             if out.exists():
-                st.video(str(out))
+                video(out)
     with tab_view:
         if not cat:
             st.info("Chưa có cảnh nào.")
@@ -593,16 +620,16 @@ def page_manim() -> None:
                 with st.container(border=True):
                     st.subheader(f"{sc['section']} · {sc['title']}")
                     st.caption(sc["desc"])
-                    video = MANIM / "videos" / key / f"{sc['cls']}.mp4"
-                    if video.exists():
-                        st.video(str(video))
+                    vpath = MANIM / "videos" / key / f"{sc['cls']}.mp4"
+                    if vpath.exists():
+                        video(vpath)
                     else:
                         st.info("Chưa có video — bấm Render.")
                     if st.toggle("Xem code", key=f"code_{key}_{sc['cls']}"):
                         st.code(sources.get(sc["cls"], "# không tìm thấy lớp"), language="python")
                     if st.button("Render lại (720p)", key=f"r_{key}_{sc['cls']}"):
                         with st.spinner("Đang render, thường mất 10–60 giây…"):
-                            ok, err = render_scene(py, sc["cls"], video)
+                            ok, err = render_scene(py, sc["cls"], vpath)
                         st.success("Xong.") if ok else st.error(err)
     with tab_mine:
         mine = MANIM / "cua-toi"
@@ -632,7 +659,7 @@ def page_manim() -> None:
             if not ok:
                 st.error(err)
         if out.exists():
-            st.video(str(out))
+            video(out)
 
 
 # ----------------------------------------------------------------- trang: Ôn tập
