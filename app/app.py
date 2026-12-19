@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import ast
 import csv
+import html
 import datetime as dt
 import json
 import os
@@ -70,6 +71,7 @@ def load_progress() -> dict:
     data.setdefault("done", {})        # task id → ngày hoàn thành
     data.setdefault("cards", {})       # card id → {"box": int, "due": "YYYY-MM-DD"}
     data.setdefault("minitest", {})    # chương → điểm
+    data.setdefault("notes", {})       # task id → {"text", "task", "week", "updated"}
     return data
 
 
@@ -239,6 +241,55 @@ def split_sections(md: str) -> tuple[str, list[tuple[str, str]]]:
     return title, sections
 
 
+# ----------------------------------------------------------------- ghi chú của từng việc
+def note_text(t: dict, progress: dict) -> str:
+    return (progress["notes"].get(t["id"]) or {}).get("text", "")
+
+
+def save_note(t: dict, w: dict, progress: dict, area_key: str) -> None:
+    """Lưu ghi chú của một việc (dùng chung cho mọi buổi của việc đó); để trống là xóa."""
+    text = st.session_state.get(area_key, "").strip()
+    if text:
+        progress["notes"][t["id"]] = {"text": text, "task": t["text"], "stream": t["stream"],
+                                      "week": w["id"], "updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
+    else:
+        progress["notes"].pop(t["id"], None)
+    save_progress(progress)
+
+
+def note_editor(t: dict, w: dict, progress: dict, key: str, height: int = 120) -> None:
+    area = f"nt_{key}"
+    if area not in st.session_state:
+        st.session_state[area] = note_text(t, progress)
+    st.text_area("Ghi chú", key=area, height=height, label_visibility="collapsed",
+                 placeholder="Ý chính, chỗ còn vướng, link tài liệu… (Ctrl+Enter để lưu)",
+                 on_change=save_note, args=(t, w, progress, area))
+    st.caption("Tự lưu khi bấm ra ngoài ô hoặc Ctrl+Enter. Xem tất cả ở trang Ghi chú.")
+
+
+def task_row(t: dict, w: dict, progress: dict, label: str, value: bool, key: str, on_change, args) -> None:
+    """Một việc: ô tích + nút ghi chú; bấm nút thì ô ghi chú mở ngay dưới việc."""
+    open_key = f"nopen_{key}"
+    note = note_text(t, progress)
+    c1, c2 = st.columns([12, 2], vertical_alignment="center")
+    c1.checkbox(label, value=value, key=key, on_change=on_change, args=args)
+
+    def flip():
+        st.session_state[open_key] = not st.session_state.get(open_key, False)
+        st.session_state.pop(f"nt_{key}", None)          # mở lại thì nạp bản ghi chú mới nhất
+
+    is_open = st.session_state.get(open_key, False)
+    c2.button("Đóng" if is_open else ("Ghi chú ●" if note else "Ghi chú"), key=f"nbtn_{key}",
+              on_click=flip, type="tertiary", icon=":material/edit_note:", use_container_width=True)
+    if is_open:
+        with st.container(key=f"note_{key}"):
+            note_editor(t, w, progress, key)
+    elif note:
+        first = note.splitlines()[0]
+        more = "…" if len(first) > 140 or "\n" in note else ""
+        st.markdown(f'<div class="rb-note-peek">{html.escape(first[:140])}{more}</div>', unsafe_allow_html=True)
+
+
 # ----------------------------------------------------------------- trang: Tuần này
 @st.fragment
 def page_week(progress: dict) -> None:
@@ -298,8 +349,8 @@ def page_week(progress: dict) -> None:
                        "buổi nào bỏ hẳn thì cũng tích để dọn danh sách.")
             for lw, t, d, date, h in late:
                 key = f"od_{t['id']}_d{d}"
-                st.checkbox(f"{WEEKDAYS[d]} {date:%d/%m} · {STREAMS[t['stream']]} · {t['text']} · {h:g} giờ",
-                            value=False, key=key, on_change=toggle, args=(t, d, key))
+                task_row(t, lw, progress, f"{WEEKDAYS[d]} {date:%d/%m} · {STREAMS[t['stream']]} · {t['text']} · {h:g} giờ",
+                         False, key, toggle, (t, d, key))
 
     is_now = w["start"] <= today() <= w["end"]
     view = st.radio("Xem theo", ["Ngày", "Luồng"], horizontal=True, key="week_view")
@@ -324,8 +375,8 @@ def page_week(progress: dict) -> None:
                     if n > 1:
                         label += f" (buổi {sorted(td).index(d) + 1}/{n} của việc {t['hours']:g} giờ)"
                     key = f"cb_{t['id']}_d{d}"
-                    st.checkbox(label, value=part_key(t, d) in progress["done"] or t["id"] in progress["done"],
-                                key=key, on_change=toggle, args=(t, d, key))
+                    task_row(t, w, progress, label, part_key(t, d) in progress["done"] or t["id"] in progress["done"],
+                             key, toggle, (t, d, key))
     else:
         for skey, name in STREAMS.items():
             group = [t for t in tasks if t["stream"] == skey]
@@ -334,11 +385,79 @@ def page_week(progress: dict) -> None:
             st.subheader(name)
             for t in group:
                 key = f"cb_{t['id']}"
-                st.checkbox(f"{t['text']} · {t['hours']:g} giờ", value=is_done(t, progress),
-                            key=key, on_change=toggle, args=(t, None, key))
+                task_row(t, w, progress, f"{t['text']} · {t['hours']:g} giờ", is_done(t, progress),
+                         key, toggle, (t, None, key))
 
     st.divider()
     st.caption("Kế hoạch nằm ở plan/weeks.yaml. Chạy python plan/chia_ngay.py để chia lại việc theo ngày sau khi sửa lịch.")
+
+
+# ----------------------------------------------------------------- trang: Ghi chú
+@st.fragment
+def page_notes(progress: dict) -> None:
+    kicker("Sổ ghi chép")
+    st.title("Ghi chú")
+    st.caption("Tổng hợp ghi chú bạn viết trong từng việc ở trang Tuần này, xếp theo tuần. Sửa ở đây hay trong việc đều được.")
+    ws = weeks()
+    by_id = {t["id"]: (w, t) for w in ws for t in w["tasks"]}
+    notes = progress["notes"]
+    if not notes:
+        st.info("Chưa có ghi chú nào. Ở trang Tuần này, bấm Ghi chú bên phải một việc để viết.")
+        return
+    c1, c2, c3 = st.columns([3, 2, 2])
+    q = c1.text_input("Tìm", placeholder="Tìm trong ghi chú và tên việc")
+    streams = c2.multiselect("Luồng", list(STREAMS), format_func=lambda k: STREAMS[k], placeholder="Tất cả")
+    order = c3.radio("Sắp xếp", ["Theo tuần", "Mới sửa"], horizontal=True)
+
+    items = []
+    for tid, n in notes.items():
+        w, t = by_id.get(tid, (None, {"id": tid, "text": n.get("task", tid), "stream": n.get("stream", "chung")}))
+        if streams and t["stream"] not in streams:
+            continue
+        if q and q.lower() not in (n["text"] + " " + t["text"]).lower():
+            continue
+        items.append((w, t, n))
+    week_pos = {w["id"]: i for i, w in enumerate(ws)}
+    if order == "Mới sửa":
+        items.sort(key=lambda x: x[2].get("updated", ""), reverse=True)
+    else:
+        items.sort(key=lambda x: (week_pos[x[0]["id"]] if x[0] else 10**6, x[1]["id"]))
+
+    st.markdown(f'<div class="rb-kicker">{len(items)} / {len(notes)} ghi chú</div>', unsafe_allow_html=True)
+    lines = ["# Ghi chú — Sổ tay Residency", ""]
+    last_week = object()
+    for w, t, n in items:
+        wid = w["id"] if w else None
+        if order == "Theo tuần" and wid != last_week:
+            st.subheader(w["title"] if w else "Việc không còn trong kế hoạch")
+            last_week = wid
+        lines += [f"## {w['title'] if w else '—'} · {t['text']}", "", n["text"], ""]
+        ek = f"nedit_{t['id']}"
+        with st.container(border=True, key=f"nc_{t['id']}"):
+            done = " · ✓ đã xong" if w and is_done(t, progress) else ""
+            st.caption(f"{STREAMS.get(t['stream'], t['stream'])} · sửa {n.get('updated', '')}{done}")
+            st.markdown(f"**{t['text']}**")
+            if w and st.session_state.get(ek):
+                note_editor(t, w, progress, f"pg_{t['id']}", height=180)
+                st.button("Xong", key=f"ndone_{t['id']}", on_click=st.session_state.__setitem__, args=(ek, False))
+                continue
+            st.markdown(n["text"].replace("\n", "  \n"))       # giữ xuống dòng như lúc viết
+            a, b, _ = st.columns([1, 1, 5])
+
+            def edit(k=ek, area=f"nt_pg_{t['id']}"):
+                st.session_state[k] = True
+                st.session_state.pop(area, None)        # nạp bản mới nhất vào ô sửa
+
+            def delete(tid=t["id"]):
+                progress["notes"].pop(tid, None)
+                save_progress(progress)
+
+            if w:
+                a.button("Sửa", key=f"nedb_{t['id']}", type="tertiary", icon=":material/edit:", on_click=edit)
+            b.button("Xóa", key=f"ndel_{t['id']}", type="tertiary", icon=":material/delete:", on_click=delete)
+    st.divider()
+    st.download_button("Tải tất cả ghi chú (.md)", "\n".join(lines).encode("utf-8"),
+                       file_name=f"ghi-chu-{today():%Y%m%d}.md", mime="text/markdown", icon=":material/download:")
 
 
 # ----------------------------------------------------------------- trang: Sách
@@ -773,6 +892,7 @@ def page_progress(progress: dict) -> None:
 # ----------------------------------------------------------------- khung chính
 PAGES = {
     "Tuần này": page_week,
+    "Ghi chú": page_notes,
     "Sách": page_book,
     "Lab": page_lab,
     "Manim": page_manim,
@@ -810,7 +930,7 @@ def main() -> None:
         sidebar_status(progress)
         st.divider()
     fn = PAGES[page]
-    if page in ("Tuần này", "Ôn tập", "Tiến độ"):
+    if page in ("Tuần này", "Ghi chú", "Ôn tập", "Tiến độ"):
         fn(progress)
     else:
         fn()

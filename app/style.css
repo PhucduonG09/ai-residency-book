@@ -90,3 +90,11 @@ h2 { border-top: 1px solid var(--rb-strong); padding-top: .9rem !important; }
 .st-key-nav [data-testid="stRadioOption"][data-selected="true"] p { color: var(--rb-strong); font-weight: 700; }
 .st-key-overdue { border-left: 3px solid var(--rb-accent) !important; }
 .stButton button { border-radius: 0 !important; }
+/* ghi chú trong từng việc: dòng xem trước in nghiêng, ô ghi chú lùi vào dưới việc, viền trái đỏ */
+.rb-note-peek { font-family: Georgia, 'Cambria', serif; font-style: italic; font-size: .85rem; color: var(--rb-dim);
+  margin: -.7rem 0 .4rem 1.9rem; border-left: 2px solid var(--rb-accent); padding-left: .55rem; }
+[class*="st-key-note_"] { margin: -.4rem 0 .6rem 1.9rem; width: calc(100% - 1.9rem) !important; border-left: 2px solid var(--rb-accent); padding-left: .7rem; }
+[class*="st-key-note_"] textarea { font-family: Georgia, 'Cambria', serif; background: var(--rb-panel); }
+[class*="st-key-nbtn_"] button p { font-family: var(--rb-mono); font-size: .7rem !important; letter-spacing: .06em; text-transform: uppercase; color: var(--rb-dim); }
+[class*="st-key-nbtn_"] button:hover p { color: var(--rb-accent); }
+[data-testid="stCheckbox"] label p, [data-testid="stCheckbox"] label div { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
