@@ -43,7 +43,7 @@ Tổng bắt buộc: 6.5 + 6.5 + 6.5 + 6.5 = 26 giờ, đúng giờ luồng chư
 
 Không có nguồn công khai nào mô tả nội dung vòng technical interview của Qualcomm RRP hay VinAI, nên chương này luyện bằng một buổi phỏng vấn **mô phỏng**: dựng theo mẫu chung của phỏng vấn nghiên cứu ML mà các nguồn công khai mô tả, rồi đo tiến bộ bằng một thang tự chấm.
 
-**Cái gì công khai, cái gì không** (đã soát ở chương 13, mở lại ngày 16/11/2026). Tin Batch 17 của Qualcomm RRP (đăng 13/10/2026, mức B) chỉ ghi technical interview là **vòng 5, vòng cuối**, sau Application, Entrance test, Coding interview và Video presentation. Thời lượng, số người phỏng vấn, nội dung, ngôn ngữ, tiêu chí chấm và bộ câu hỏi đều không công khai (D); trang chương trình chính thức chỉ có metadata (A); quy trình VinAI hiện hành không xác minh được (D). Kết quả Glassdoor và LeetCode về Qualcomm là vị trí khác ở Mỹ và Ấn Độ, nên sách không dùng. Cách viết an toàn cho cả chương: *sách không biết người phỏng vấn sẽ hỏi gì; chương dựng một buổi mô phỏng theo mẫu chung có nguồn và luyện bằng chuỗi câu hỏi tổng hợp từ chương 1–13.*
+**Cái gì công khai, cái gì không** (đã soát ở chương 13, mở lại ngày 16/11/2026). Tin Batch 17 của Qualcomm RRP (đăng 13/10/2026, mức B) chỉ ghi technical interview là **vòng 5, vòng cuối**, sau Application, Entrance test, Coding interview và Video presentation. Thời lượng, số người phỏng vấn, nội dung, ngôn ngữ, tiêu chí chấm và bộ câu hỏi đều không công khai (D); trang chương trình chính thức nay có lịch các vòng của Batch 17 (xem chương 13) nhưng kết quả tra cứu không cho thấy nội dung vòng technical interview (kiểm tra ngày 01/01/2027, A); quy trình VinAI hiện hành không xác minh được (D). Kết quả Glassdoor và LeetCode về Qualcomm là vị trí khác ở Mỹ và Ấn Độ, nên sách không dùng. Cách viết an toàn cho cả chương: *sách không biết người phỏng vấn sẽ hỏi gì; chương dựng một buổi mô phỏng theo mẫu chung có nguồn và luyện bằng chuỗi câu hỏi tổng hợp từ chương 1–13.*
 
 **Mẫu chung có nguồn** (không nguồn nào nói về Qualcomm hay VinAI):
 
@@ -889,7 +889,7 @@ Cột "Mức" là mức xác minh định nghĩa ở đầu chương. Các ngu�
 
 | Tài liệu | Dùng để làm gì | Phần nên đọc | Mức |
 | --- | --- | --- | --- |
-| [Qualcomm, AI Residency Program](https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program) | Trang chương trình chính thức | Chỉ đọc được metadata; không có thông tin vòng tuyển | A |
+| [Qualcomm, AI Residency Program](https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program) | Trang chương trình chính thức | Lịch các vòng của Batch 17; không có nội dung technical interview (kiểm tra ngày 01/01/2027) | A |
 | [Qualcomm RRP Batch 17 (bản trên iagora, đăng 13/10/2026)](https://www.iagora.com/work/it/offerta/stage-vietnam-ricerca/6488078) | 5 vòng; technical interview là vòng cuối, không chi tiết | Phần quy trình tuyển | B |
 | [VinAI Research, Insights from AI Residency Program (webinar 2021)](https://research.vinai.io/?p=2617) | Xác nhận không có quy trình tuyển công khai | Toàn bài | A |
 | [Google DeepMind, Applying for technical roles](https://deepmind.google/discover/blog/applying-for-technical-roles) | Các vòng của research scientist, technical quiz rộng, research interview khoảng 30 phút; lời khuyên là lời kể của nhân viên | Phần research scientist và lời khuyên | A |

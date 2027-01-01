@@ -44,12 +44,24 @@ Bảng dưới là những gì **công khai** về Research Residency Program (R
 
 % manim: PheuTuyenRRP
 
+**Mốc thật của đợt 2026 (Batch 17), theo [trang chương trình](https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program) chính thức của Qualcomm** (kiểm tra ngày 01/01/2027, đọc qua công cụ tìm kiếm, chưa mở trực tiếp trang):
+
+| Bước | Thời gian |
+| --- | --- |
+| Nhận hồ sơ | 12/10–12/11/2026 (đã đóng) |
+| Entrance test (chỉ RRP) | 18–20/11/2026 |
+| Coding interview và video presentation (video chỉ RRP) | 7–18/12/2026 |
+| Offer | 25/1–5/3/2027 |
+| Bắt đầu làm việc | 8/3/2027 |
+
+Từ hạn nộp đến entrance test chỉ có 6 ngày, và đến coding interview cùng video chưa đầy 4 tuần. Nếu đợt 2027 giữ nhịp này, bạn phải sẵn sàng thi **trước** khi nộp, không phải sau đó. Lịch của đợt 2027 [chưa công bố].
+
 Vài sự kiện khác, mỗi cái kèm mức xác minh:
 
 - **Tài liệu** (Batch 14, mức B): resume, bảng điểm, bằng tốt nghiệp (sinh viên năm cuối nộp giấy chứng nhận tốt nghiệp tạm thời), thư giới thiệu tùy chọn nhưng "strongly encouraged". **Không có research statement trong danh sách.** Vì thế statement ở mục 13.3 là công cụ tư duy và chất liệu cho ô tự luận (nếu cổng có), kịch bản video và câu trả lời phỏng vấn, chứ không phải tài liệu bắt buộc.
 - **Điều kiện** (mức B): sinh viên năm cuối hoặc mới tốt nghiệp ngành CS hay gần, GPA tối thiểu 3.2/4.0 hoặc 8.0/10 hoặc tương đương, toán và lập trình mạnh, tiếng Anh đọc, viết, nói, ưu tiên bằng chứng cụ thể (nghiên cứu, cuộc thi, GitHub, môn AI). Chương trình RRP kéo dài 24 tháng; nhánh Engineering (ERP) 12 tháng theo tin Batch 1 (tin cũ, chưa rõ ngày đăng; kết quả tìm kiếm còn các tin ERP khác mà sách chưa đối chiếu), có thêm "Portfolio review" và gộp tài liệu thành một file PDF.
 - **Danh sách vòng thay đổi theo batch**: Batch 14 có thêm vòng "Screening" giữa Application và Entrance test, Batch 17 không có. Bài học: đọc danh sách của đợt hiện tại, đừng thuộc danh sách này.
-- **Cửa sổ nộp có thể thay đổi.** Trang chương trình (mức A) chỉ ghi "Applications should open in November", còn Batch 17 thực tế mở từ 12/10. Với đợt của bạn, sách **giả định** cửa sổ nằm trong tháng 10–11/2027. Đây là suy luận từ một mẫu duy nhất, không phải thông tin đã xác minh.
+- **Cửa sổ nộp có thể thay đổi.** Đầu tháng 11/2026 trang chương trình còn ghi "Applications should open in November"; nay trang đó ghi Batch 17 nhận hồ sơ 12/10–12/11/2026 và đã đóng (kiểm tra ngày 01/01/2027). Với đợt của bạn, sách **giả định** cửa sổ nằm trong tháng 10–11/2027, hạn 12/11/2027. Đây là suy luận từ đợt trước, chưa có công bố cho đợt 2027.
 - **Fast-track** cho người đạt giải cao Olympic quốc tế Toán hoặc Tin, hoặc ACM-ICPC (Batch 17, mức B): nên biết, không nên dựa vào.
 
 **VinAI Residency.** Quy trình hiện hành **không xác minh được** (D): các trang tuyển sinh batch 10–11 trên `news.vinai.io` bị chuyển hướng về trang chủ, trang careers không nhắc residency (mở ngày 03/11/2026). Bản đầy đủ nhất mở được là batch 9 (đăng ký 01/10–15/11/2022, mức A), không nêu các vòng tuyển. Qualcomm đã mua mảng generative AI của VinAI (nay là MovianAI, tin khoảng 01/04/2025, mức A), nhưng bài tin đó không nói gì về residency. Vì vậy **không được viết** rằng chương trình Qualcomm là phiên bản kế thừa của VinAI Residency. Cách viết an toàn: hai chương trình khác nhau về tổ chức; quy trình VinAI hiện hành chưa xác minh; sách lấy quy trình Qualcomm làm khung chính.
@@ -502,7 +514,7 @@ Nội dung chương được viết lại và đối chiếu với các nguồn 
 
 | Tài liệu | Dùng để làm gì | Phần nên đọc | Mức |
 | --- | --- | --- | --- |
-| [Qualcomm, AI Residency Program](https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program) | Trang chương trình chính thức | Chỉ metadata: "Applications should open in November"; không có vòng hay tài liệu | A |
+| [Qualcomm, AI Residency Program](https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program) | Trang chương trình chính thức | Các mốc của Batch 17, trạng thái đã đóng, điều kiện (kiểm tra ngày 01/01/2027, qua công cụ tìm kiếm) | A |
 | [Qualcomm RRP Batch 17 (bản trên iagora, đăng 13/10/2026)](https://www.iagora.com/work/it/offerta/stage-vietnam-ricerca/6488078) | 5 vòng, cửa sổ nộp, 24 tháng, fast-track | Phần quy trình tuyển | B |
 | [Qualcomm RRP Batch 14 (anitab, đăng 30/05/2025, đã đóng)](https://jobs.anitab.org/companies/qualcomm/jobs/51775609-ai-resident-research) | Danh sách tài liệu, vòng Screening | Phần hồ sơ | B |
 | [Qualcomm ERP Batch 1 (outscal)](https://outscal.com/job/ai-resident-engineering-at-qualcomm-in-hanoi-hanoi-vietnam-1) | Nhánh Engineering, Portfolio review, một file PDF | Phần quy trình | B |

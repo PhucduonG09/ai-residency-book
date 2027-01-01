@@ -578,7 +578,7 @@ out1, out2 = net(Xv), net(Xv)                              # sửa lỗi 4: đá
 
 ## Tài liệu đào sâu và nguồn
 
-Nội dung chương được viết lại, đối chiếu với các nguồn dưới đây. Mức đã kiểm (29/10/2026): **đã mở và đọc đúng đoạn** ResNet (Bảng 2, Hình 4, mục 4.1), Group Normalization (mục 4.1), TextCNN (mục 3.1, 3.2), ViT (mục 3.1, 4.2–4.3); **đã mở, chỉ đọc abstract** TCN, Zhang (2019), Yang và cộng sự (2019), DeiT; **link lấy từ kết quả tìm kiếm, chưa mở trang** Azulay và Weiss (2019); **ID arXiv ghi từ trí nhớ, chưa mở, [cần kiểm chứng]** VGG, MobileNet V1 và V2, WaveNet; **chưa có link vì không phải arXiv** AlexNet (NeurIPS 2012) và LeNet-5 (1998); **chưa kiểm lại** CS231n, tài liệu PyTorch (quy ước `Conv2d` được đối chiếu bằng cách chạy `F.conv2d` và `convolve2d`), số của LeNet-5 bản gốc và các bài còn lại. Số ở ví dụ 7.9 do chúng tôi tự đếm bằng `torchvision`.
+Nội dung chương được viết lại, đối chiếu với các nguồn dưới đây. Mức đã kiểm (29/10/2026): **đã mở và đọc đúng đoạn** ResNet (Bảng 2, Hình 4, mục 4.1), Group Normalization (mục 4.1), TextCNN (mục 3.1, 3.2), ViT (mục 3.1, 4.2–4.3); **đã mở, chỉ đọc abstract** TCN, Zhang (2019), Yang và cộng sự (2019), DeiT; **link lấy từ kết quả tìm kiếm, chưa mở trang** Azulay và Weiss (2019); **đã khớp ID arXiv với tiêu đề, chưa đọc nội dung** (kiểm tra ngày 01/01/2027) VGG, MobileNet V1 và V2, WaveNet; **chưa có link vì không phải arXiv** AlexNet (NeurIPS 2012) và LeNet-5 (1998); **chưa kiểm lại** CS231n, tài liệu PyTorch (quy ước `Conv2d` được đối chiếu bằng cách chạy `F.conv2d` và `convolve2d`), số của LeNet-5 bản gốc và các bài còn lại. Số ở ví dụ 7.9 do chúng tôi tự đếm bằng `torchvision`.
 
 | Tài liệu | Dùng để làm gì | Phần nên đọc |
 | --- | --- | --- |
@@ -595,10 +595,10 @@ Nội dung chương được viết lại, đối chiếu với các nguồn dư
 | [Touvron và cộng sự (2020), Training data-efficient image transformers (DeiT)](https://arxiv.org/abs/2012.12877) | ViT chỉ huấn luyện trên ImageNet-1k, 83.1% top-1 (abstract) | Abstract; phần augmentation và distillation |
 | [Yang và cộng sự (2019), A Mean Field Theory of Batch Normalization](https://arxiv.org/abs/1902.08129) | BN gây gradient explosion ở mạng sâu khởi tạo ngẫu nhiên | Abstract; phần gradient |
 | [Azulay & Weiss (2019), Why do deep convolutional networks generalize so poorly to small image transformations?](https://arxiv.org/abs/1805.12177) | Dự đoán đổi theo phép dịch rất nhỏ (JMLR 2019) | Toàn bài; link từ kết quả tìm kiếm, chưa mở trang |
-| [Simonyan & Zisserman (2014), Very Deep Convolutional Networks (VGG)](https://arxiv.org/abs/1409.1556) | VGG, xếp chồng 3×3 | Mục 2 [cần kiểm chứng ID, ghi từ trí nhớ] |
-| [Howard và cộng sự (2017), MobileNets (V1)](https://arxiv.org/abs/1704.04861) | Conv tách theo chiều sâu | Mục 3 [cần kiểm chứng ID, ghi từ trí nhớ] |
-| [Sandler và cộng sự (2018), MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) | Inverted residual, linear bottleneck; số liệu ví dụ 7.9 là của V2 | Mục 3 [cần kiểm chứng ID, ghi từ trí nhớ] |
-| [van den Oord và cộng sự (2016), WaveNet](https://arxiv.org/abs/1609.03499) | Dilated causal conv | Mục 2 [cần kiểm chứng ID, ghi từ trí nhớ] |
+| [Simonyan & Zisserman (2014), Very Deep Convolutional Networks (VGG)](https://arxiv.org/abs/1409.1556) | VGG, xếp chồng 3×3 | Mục 2 (đã khớp ID, kiểm tra ngày 01/01/2027) |
+| [Howard và cộng sự (2017), MobileNets (V1)](https://arxiv.org/abs/1704.04861) | Conv tách theo chiều sâu | Mục 3 (đã khớp ID, kiểm tra ngày 01/01/2027) |
+| [Sandler và cộng sự (2018), MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) | Inverted residual, linear bottleneck; số liệu ví dụ 7.9 là của V2 | Mục 3 (đã khớp ID, kiểm tra ngày 01/01/2027) |
+| [van den Oord và cộng sự (2016), WaveNet](https://arxiv.org/abs/1609.03499) | Dilated causal conv | Mục 2 (đã khớp ID, kiểm tra ngày 01/01/2027) |
 | Krizhevsky, Sutskever, Hinton (2012), ImageNet Classification with Deep Convolutional Neural Networks (NeurIPS 2012) | AlexNet: ReLU, dropout, GPU | Chưa có link arXiv (không có trên arXiv); chưa mở được trang trong lần viết này |
 
 **Từ khóa để tự tìm thêm:** BlurPool, zero-init residual, AdaBN, RepVGG, SE block, ResNeXt, Conformer, Swin Transformer, deformable convolution.

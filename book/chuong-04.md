@@ -210,7 +210,7 @@ $$
 
 **Muốn hội tụ thật thì phải giảm η.** Điều kiện Robbins–Monro cổ điển cho SGD: tổng các ηₜ bằng vô cùng (đi được đủ xa) và tổng các ηₜ² hữu hạn (nhiễu tích lũy bị chặn), ví dụ ηₜ ∝ 1/t. Thực tế deep learning dùng lịch "giữ rồi giảm" (cosine, linear decay, mục 4.4) chứ không dùng 1/t, nhưng tinh thần giống nhau: η lớn để đi nhanh, η nhỏ cuối cùng để vào sâu.
 
-**η/B như một "nhiệt độ".** Công thức sàn nhiễu cho thấy η và B xuất hiện qua tỉ số η/B. Hai ý sau hay bị gộp làm một nhưng có nguồn khác nhau. (1) **Quy tắc scale tuyến tính** của [Goyal và cộng sự (2017)](https://arxiv.org/abs/1706.02677): tăng batch k lần thì tăng learning rate k lần. Lập luận của họ là: k bước với batch B và learning rate η xấp xỉ một bước với batch kB và learning rate kη, miễn là gradient đổi chậm giữa k bước đó. Họ kiểm chứng thực nghiệm cho SGD + momentum trên ImageNet tới batch 8 192, và cần warmup ở đầu để quy tắc này không làm phân kỳ. (2) Góc nhìn "η/B là nhiệt độ của SGD" (mức nhiễu quyết định SGD đậu ở cực tiểu rộng hay hẹp) là của [Smith và Le (2017)](https://arxiv.org/abs/1710.06451), và của Jastrzębski và cộng sự (2017, arXiv 1711.04623 [cần kiểm chứng ID]). Cả hai cùng cho thấy giữ η/B không đổi giữ mức nhiễu gần như cũ. Quy tắc gãy khi η·λₘₐₓ chạm trần ổn định của mục 4.2: lúc đó không thể tăng η nữa dù B tăng.
+**η/B như một "nhiệt độ".** Công thức sàn nhiễu cho thấy η và B xuất hiện qua tỉ số η/B. Hai ý sau hay bị gộp làm một nhưng có nguồn khác nhau. (1) **Quy tắc scale tuyến tính** của [Goyal và cộng sự (2017)](https://arxiv.org/abs/1706.02677): tăng batch k lần thì tăng learning rate k lần. Lập luận của họ là: k bước với batch B và learning rate η xấp xỉ một bước với batch kB và learning rate kη, miễn là gradient đổi chậm giữa k bước đó. Họ kiểm chứng thực nghiệm cho SGD + momentum trên ImageNet tới batch 8 192, và cần warmup ở đầu để quy tắc này không làm phân kỳ. (2) Góc nhìn "η/B là nhiệt độ của SGD" (mức nhiễu quyết định SGD đậu ở cực tiểu rộng hay hẹp) là của [Smith và Le (2017)](https://arxiv.org/abs/1710.06451), và của Jastrzębski và cộng sự (2017, [arXiv 1711.04623](https://arxiv.org/abs/1711.04623), kiểm tra ngày 01/01/2027). Cả hai cùng cho thấy giữ η/B không đổi giữ mức nhiễu gần như cũ. Quy tắc gãy khi η·λₘₐₓ chạm trần ổn định của mục 4.2: lúc đó không thể tăng η nữa dù B tăng.
 
 **Epoch và xáo trộn.** Thực tế không lấy mẫu độc lập mà xáo trộn dữ liệu mỗi epoch rồi cắt thành các minibatch rời nhau (lấy mẫu không hoàn lại). Không xáo trộn khi dữ liệu được sắp theo nhãn hoặc theo nguồn là lỗi nghiêm trọng: các bước liên tiếp kéo trọng số theo các hướng có hệ thống, không còn là nhiễu trung bình 0. Một lỗi hay gặp khác là lấy cùng một minibatch mãi (bài săn bug).
 
@@ -312,7 +312,7 @@ $$
 
 Hai dạng khác nhau ở chỗ nào nhân λ. Trong paper, ηₜ là hệ số lịch (schedule multiplier) và α là learning rate gốc, nên decay là ηₜ·λ·θ, **không** nhân α. PyTorch gộp α·ηₜ thành lr và trừ lr·λ·θ, nên λ của PyTorch tương ứng λ của paper chia α, và đổi lr là đổi luôn mức decay mỗi bước. Ví dụ 4.10, lab 4 và mini-test dùng dạng PyTorch.
 
-Trong PyTorch: `torch.optim.Adam(weight_decay=λ)` là L2 (cộng λθ vào gradient); `torch.optim.AdamW` là bản tách rời (trừ lr·λ·θ), mặc định weight_decay = 0.01. Từ PyTorch 2.7, `Adam` có thêm cờ `decoupled_weight_decay` (mặc định False); `AdamW` chính là `Adam` với cờ này bật (kiểm mã nguồn ngày 04/11/2026). Muốn AdamW thì dùng lớp `AdamW`.
+Trong PyTorch: `torch.optim.Adam(weight_decay=λ)` là L2 (cộng λθ vào gradient); `torch.optim.AdamW` là bản tách rời (trừ lr·λ·θ), mặc định weight_decay = 0.01. Từ PyTorch 2.7, `Adam` có thêm cờ `decoupled_weight_decay` (mặc định False); `AdamW` chính là `Adam` với cờ này bật (kiểm mã nguồn ngày 04/11/2026; bản 2.16.0 giữ nguyên, kiểm tra ngày 01/01/2027). Muốn AdamW thì dùng lớp `AdamW`.
 
 **Ví dụ giải mẫu 4.10 — L2 và AdamW khác nhau bao nhiêu.** α = 10⁻³, λ = 0.01, θ = 1.
 
@@ -379,7 +379,7 @@ Từ bước 3, số mũ của sai số gần gấp đôi mỗi bước. Trên b
 
 - Newton từ (1, 0.5): ∇f = (2, −1), H⁻¹∇f = (1, 0.5), bước tới đúng (0, 0). Newton tìm điểm dừng; nó không phân biệt cực tiểu với yên ngựa.
 - GD với η = 0.1 từ (1, 10⁻³): x nhân 1 − 0.2 = 0.8, y nhân 1 + 0.2 = 1.2 mỗi bước. Sau 38 bước |y| > 1 (1.2³⁸ ≈ 1 021 > 1 000), trong khi x co về khoảng 2 × 10⁻⁴. GD thoát theo hướng trị riêng âm với tốc độ hình học.
-- GD cần một thành phần khác 0 theo hướng âm để thoát. Nhiễu SGD cung cấp đúng điều đó. Hai mặt của việc "GD thoát yên ngựa": với khởi tạo ngẫu nhiên, GD thoát các yên ngựa chặt (strict saddle, có trị riêng Hessian âm) với xác suất 1 ([Lee và cộng sự, 2016](https://arxiv.org/abs/1602.04915) [cần kiểm chứng ID]); nhưng thời gian thoát có thể rất dài, thậm chí mũ theo số chiều khi đi qua một chuỗi yên ngựa ([Du và cộng sự, 2017](https://arxiv.org/abs/1705.10412)). Thành phần ban đầu 10⁻⁸ thay vì 10⁻³ cũng chỉ làm GD đi lâu hơn qua vùng gần bằng phẳng.
+- GD cần một thành phần khác 0 theo hướng âm để thoát. Nhiễu SGD cung cấp đúng điều đó. Hai mặt của việc "GD thoát yên ngựa": với khởi tạo ngẫu nhiên, GD thoát các yên ngựa chặt (strict saddle, có trị riêng Hessian âm) với xác suất 1 ([Lee và cộng sự, 2016](https://arxiv.org/abs/1602.04915), kiểm tra ngày 01/01/2027); nhưng thời gian thoát có thể rất dài, thậm chí mũ theo số chiều khi đi qua một chuỗi yên ngựa ([Du và cộng sự, 2017](https://arxiv.org/abs/1705.10412)). Thành phần ban đầu 10⁻⁸ thay vì 10⁻³ cũng chỉ làm GD đi lâu hơn qua vùng gần bằng phẳng.
 
 % manim: NewtonYenNgua
 
@@ -396,7 +396,7 @@ Từ bước 3, số mũ của sai số gần gấp đôi mỗi bước. Trên b
 3. **Yên ngựa.** Hessian của mạng nơ-ron thường không PD, Newton thuần bị hút về yên ngựa (ví dụ 4.13). [Dauphin và cộng sự (2014)](https://arxiv.org/abs/1406.2572) đề xuất "saddle-free Newton" dùng |H| thay cho H.
 4. **Bậc một đủ tốt.** [Sutskever và cộng sự (2013)](https://proceedings.mlr.press/v28/sutskever13.html) cho thấy momentum với khởi tạo và lịch tốt đạt kết quả cạnh tranh với Hessian-Free optimization trên các bài khi đó được coi là cần bậc hai.
 
-Các phương pháp "gần bậc hai" như K-FAC, Shampoo (và Muon, optimizer trực giao hóa momentum [cần kiểm chứng mức phổ biến]) vẫn được nghiên cứu; chương này chỉ nêu tên như từ khóa để bạn tự tìm.
+Các phương pháp "gần bậc hai" như K-FAC, Shampoo vẫn được nghiên cứu; chương này chỉ nêu tên như từ khóa để bạn tự tìm. Muon (trực giao hóa momentum) đã có sẵn trong PyTorch là `torch.optim.Muon`: docstring ghi nó chỉ dành cho tham số 2D của các lớp ẩn, còn bias và embedding vẫn dùng AdamW (PyTorch 2.16.0, kiểm tra ngày 01/01/2027). Mức phổ biến của Muon trong ngành: [cần kiểm chứng].
 
 **Bối cảnh không lồi: yên ngựa chiếm ưu thế.** Một điểm dừng là cực tiểu chỉ khi *mọi* trị riêng Hessian dương. Trực giác của Dauphin và cộng sự: trong không gian hàng triệu chiều, điều kiện "tất cả cùng dương" hiếm khi xảy ra ở điểm có loss cao, nên phần lớn điểm dừng ở đó là yên ngựa; cực tiểu địa phương thường có loss gần với cực tiểu toàn cục. Đây là lập luận có bằng chứng thực nghiệm và mô hình hóa, không phải định lý cho mạng thật. Hệ quả thực hành: vấn đề không phải "mắc kẹt ở cực tiểu xấu" mà là "đi chậm qua vùng phẳng và yên ngựa".
 

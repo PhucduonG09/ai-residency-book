@@ -59,7 +59,7 @@
 
 ## Đề cương toàn bộ sách
 
-Sách gồm 14 chương lõi, 3 đề thi thử và 3 luồng việc chạy song song từ tuần đầu tiên, kéo dài từ 7/12/2026 đến giữa tháng 11/2027. Mốc nộp hồ sơ là đợt tuyển cuối năm 2027, với giả định ngành của bạn học 4 năm (cần xác nhận). Chương 0–13 đã có trong app; chương 14 và ba đề thi thử được bổ sung trước tuần cần dùng. Chương chưa viết hiện tên trong app nhưng chưa mở được.
+Sách gồm 14 chương lõi, 3 đề thi thử và 3 luồng việc chạy song song từ tuần đầu tiên, kéo dài từ 7/12/2026 đến giữa tháng 11/2027. Mốc nộp hồ sơ là đợt tuyển cuối năm 2027, với giả định ngành của bạn học 4 năm (cần xác nhận). Cả 15 chương (0–14) và ba đề thi thử đều đã có trong app.
 
 **Phần I — Nền tảng (tháng 12/2026 – 3/2027, 12 tuần)**
 

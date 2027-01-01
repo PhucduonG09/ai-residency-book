@@ -27,7 +27,7 @@ Lộ trình gồm 49 tuần (tuần 0 đến tuần 48), bắt đầu **Thứ Ha
 | Phần IV — Hồ sơ và phỏng vấn | 32–47 | 19/7 – 7/11/2027 | Chương 13 (32–34), chương 14 (35–38), ôn điểm yếu (39–44), hồ sơ (45–47) |
 | Đề thi thử 3 | 48 | 11/11 và 13/11/2027 | Mô phỏng đủ các vòng sau khi nộp hồ sơ |
 
-**Mốc hồ sơ.** Các mốc này bám theo hạn nộp **giả định** 12/11/2027 (suy từ đợt tuyển trước, chưa xác minh), không phải theo lịch học:
+**Mốc hồ sơ.** Các mốc này bám theo hạn nộp **giả định** 12/11/2027 (suy từ đợt trước: trang Qualcomm ghi Batch 17 nhận hồ sơ 12/10–12/11/2026; đợt 2027 chưa công bố, kiểm tra ngày 01/01/2027), không phải theo lịch học:
 
 - Trước 15/7/2027 (tuần 31): hỏi hai người viết thư giới thiệu.
 - Tuần 39 (6–12/9/2027): gửi gói tài liệu cho người viết thư.
@@ -57,6 +57,8 @@ Khi trang tuyển dụng chính thức công bố hạn thật, hãy sửa các 
    ```
 
    Muốn dùng GPU thì lấy lệnh cài bản CUDA hợp với card của bạn ở pytorch.org.
+
+   **Phiên bản thư viện** (kiểm tra ngày 01/01/2027, trên Linux): notebook lời giải chương 1–10 chạy hết, mọi ô kiểm ĐẠT, với hai bộ: Python 3.11 + NumPy 2.4.6, SciPy 1.17.1, PyTorch 2.16.0 và Python 3.13 + NumPy 2.6.0, SciPy 1.18.1, PyTorch 2.16.0. NumPy và SciPy mới nhất đòi Python từ 3.12, nên môi trường Python 3.11 của sách nhận bản cũ hơn một chút; đó là bình thường, không cần nâng cấp.
 3. Mở app theo một trong hai cách ở mục dưới.
 
 Nếu `setup.bat` báo không tìm thấy conda: mở **Anaconda Prompt**, `cd` vào thư mục này rồi chạy `conda env create -f environment.yml`, sau đó `conda activate residency-book` và `streamlit run app/app.py`.
