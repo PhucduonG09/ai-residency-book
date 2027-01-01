@@ -301,7 +301,7 @@ Cách chia điểm Phần C về chương (bộ chấm in sẵn phần tự đ�
 | B4 | Mục 5.2, ví dụ 5.4; ví dụ 3.8 (ridge là MAP) | Chương 5: bài ★★6, ★★8 |
 | B5 | Mục 2.5, ví dụ 2.10 và 2.11; mục 6.2, ví dụ 6.4 | Chương 6: bài ★3; mini-test câu 1 |
 
-**Đo lại.** Sách không có bản thứ hai của đề này. Mini-test từng chương đo lại chương đó; Đề thi thử 2 (30/5/2027) phủ Phần II và có một phần nhỏ nhắc lại Phần I [dự kiến, đề 2 chưa viết]. Ghi điểm từng chương, điểm trong giờ và điểm cuối vào trang Tiến độ để so.
+**Đo lại.** Sách không có bản thứ hai của đề này. Mini-test từng chương đo lại chương đó; Đề thi thử 2 (30/5/2027) phủ Phần II và có một phần nhỏ nhắc lại Phần I. Ghi điểm từng chương, điểm trong giờ và điểm cuối vào trang Tiến độ để so.
 
 ## Lời giải
 
